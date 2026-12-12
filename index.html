@@ -1,0 +1,1250 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio - Agustina Munich</title>
+    <meta property="og:title" content="Portfolio - Agustina Munich" />
+    <meta property="og:description" content="Diseñadora gráfica y fotógrafa. Branding, campañas, redes y contenido." />
+    <meta name="twitter:title" content="Portfolio - Agustina Munich" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+    <link rel="stylesheet" href="hark.css" />
+    <link rel="stylesheet" href="hark-hero.css" />
+    <link rel="stylesheet" href="hark-cards.css" />
+    <script>
+      (function () {
+        var r = document.documentElement;
+        r.classList.add("x-js");
+        window.addEventListener("load", function () {
+          setTimeout(function () { if (!r.classList.contains("x-motion")) r.classList.remove("x-js"); }, 60);
+        });
+      })();
+    </script>
+    <style>
+      /* No footer: the page ends on Contacto with generous room below. */
+      .page { padding-bottom: calc(var(--gutter) + 96px); }
+      /* Editorial layer: cream page, oversized type, thin rules, one near-black band. */
+      :root {
+        --text-primary: light-dark(#161513, #f4efe6);
+        --text-secondary: light-dark(#5e5850, #a8a296);
+        --text-primary-on: light-dark(#f4efe6, #161513);
+        --fill-primary: light-dark(#161513, #f4efe6);
+        --fill-primary-on: light-dark(#f4efe6, #161513);
+        --fill-tertiary: light-dark(#ebe4d7, #24221f);
+        --stroke-primary: light-dark(#16151333, #f4efe633);
+        --stroke-secondary: light-dark(#1615131a, #f4efe61a);
+        --x-serif: "Instrument Serif", "Times New Roman", serif;
+        --x-mono: "Geist Mono", ui-monospace, monospace;
+        --x-cream: #f4efe6;
+        --x-ink: light-dark(#141311, #0b0b0a);
+      }
+      /* Always light: no theme toggle, no dark mode. */
+      :root, :root[data-theme] { color-scheme: light !important; }
+      .theme-btn, #theme-btn { display: none !important; }
+      .x-intro .head { margin-bottom: clamp(6px, 1vw, 14px); }
+      .section { border-top-color: var(--stroke-primary); }
+      .head { grid-template-columns: minmax(0, 1fr); }
+      .head__sub { justify-self: start; text-align: left; }
+      .head__eyebrow { font-family: var(--x-mono); font-size: var(--size-caption); letter-spacing: 0.1em; text-transform: uppercase; }
+      .x-num { color: var(--text-primary); }
+      .head h2 { font: var(--weight-medium) clamp(34px, 5.4vw, 68px)/1.02 var(--sans); letter-spacing: -0.03em; max-width: 20ch; }
+      .head h1.x-intro__title { margin: 0; font: var(--weight-medium) clamp(34px, 5.4vw, 68px)/1.02 var(--sans); letter-spacing: -0.03em; max-width: 20ch; }
+      .x-line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+      .x-line > span { display: block; }
+      .x-js .x-line > span { animation: x-up 1.1s var(--ease-out) both; }
+      .x-js .x-line + .x-line > span { animation-delay: 0.12s; }
+      .x-js .x-intro__photo { animation: x-fade 1.1s var(--ease-out) both; }
+      .x-js .x-intro .head__eyebrow, .x-js .x-intro .head__sub, .x-js .x-intro__text > :not(.head) { animation: x-fade 1s var(--ease-out) 0.35s both; }
+      .x-js .x-intro__text > .x-ctas { animation-delay: 0.5s; }
+      @keyframes x-up { from { transform: translateY(110%); } }
+      @keyframes x-fade { from { opacity: 0; transform: translateY(12px); } }
+
+      /* Statements */
+      .x-statement {
+        background: var(--x-ink); color: var(--x-cream);
+        margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%);
+        padding-block: clamp(56px, 10vw, 140px);
+      }
+      .x-statement p { font: var(--weight-medium) clamp(30px, 5vw, 64px)/1.08 var(--sans); letter-spacing: -0.03em; max-width: 24ch; text-wrap: balance; color: var(--x-cream); }
+      .x-statement em { font-family: var(--x-serif); font-style: italic; font-weight: var(--weight-regular); letter-spacing: -0.01em; }
+      .x-js .x-statement .x-w { color: #f4efe673; transition: color 0.6s var(--ease-out); }
+      .x-js .x-statement .x-w.is-lit { color: var(--x-cream); }
+
+      /* Marquee */
+      .x-marquee { margin-inline: calc(50% - 50vw); overflow: hidden; border-block: 1px solid var(--stroke-primary); padding-block: clamp(18px, 2.6vw, 30px); }
+      .x-marquee__track { display: flex; width: max-content; animation: x-marquee 70s linear infinite; }
+      .x-marquee__track span { font: var(--weight-medium) clamp(28px, 4.4vw, 56px)/1.1 var(--sans); letter-spacing: -0.03em; white-space: nowrap; padding-right: 0.6em; }
+      .x-marquee__track span:nth-child(even) { font-family: var(--x-serif); font-style: italic; font-weight: var(--weight-regular); }
+      .x-marquee__track span::after { content: "✳"; display: inline-block; margin-left: 0.6em; font-family: var(--sans); font-style: normal; font-size: 0.5em; vertical-align: middle; }
+      @keyframes x-marquee { to { transform: translateX(-50%); } }
+
+      /* Near-black band with the client list */
+      .x-band {
+        background: var(--x-ink); color: var(--x-cream); border-top: 0;
+        margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%);
+        padding-block: clamp(64px, 9vw, 120px);
+      }
+      .x-band .head__eyebrow, .x-band .x-num { color: #f4efe6a6; }
+      .x-band :focus-visible { outline-color: var(--x-cream); }
+      .x-band .head h2 { font: var(--weight-medium) clamp(34px, 5.4vw, 68px)/1.02 var(--sans); letter-spacing: -0.03em; }
+      .x-clients { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); column-gap: clamp(16px, 3vw, 40px); border-bottom: 1px solid #f4efe62e; }
+      .x-client { display: flex; align-items: center; gap: 12px; padding-block: clamp(14px, 1.8vw, 20px); border-top: 1px solid #f4efe62e; }
+      .x-client::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: #f4efe666; }
+      .x-client__name { font: var(--weight-medium) clamp(1.1rem, 2.2vw, 1.7rem)/1.15 var(--sans); letter-spacing: -0.02em; transition: transform 0.6s var(--ease-out); }
+      @media (hover: hover) and (pointer: fine) {
+        .x-client:hover .x-client__name { transform: translateX(8px); font-family: var(--x-serif); font-style: italic; font-weight: var(--weight-regular); }
+      }
+
+      /* Project cards: image scale and caption slide */
+      .photo-card__stage { overflow: hidden; }
+      @media (hover: hover) and (pointer: fine) {
+        .photo-card__photos { transition: transform 1.1s var(--ease-out); }
+        .photo-card:hover .photo-card__photos { transform: scale(1.06); }
+        .photo-card__head, .photo-card__meta { transition: transform 0.6s var(--ease-out); }
+        .photo-card:hover .photo-card__head { transform: translateX(8px); }
+        .photo-card:hover .photo-card__meta { transform: translateX(8px); transition-delay: 50ms; }
+      }
+
+      /* Big closing CTA */
+      .x-bigcta {
+        display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.12em; max-width: 100%;
+        font: var(--weight-medium) clamp(56px, 15vw, 188px)/0.95 var(--sans); letter-spacing: -0.05em;
+        color: var(--text-primary); text-decoration: none; padding-block: 0.08em;
+      }
+      .x-bigcta svg { width: 0.55em; height: 0.55em; flex: none; transition: transform 0.5s var(--ease-out); }
+      .x-bigcta:hover span { font-family: var(--x-serif); font-style: italic; font-weight: var(--weight-regular); letter-spacing: -0.02em; }
+      .x-bigcta:hover svg { transform: translate(0.08em, -0.08em) rotate(-45deg); }
+
+      /* Reveals, progress bar, cursor dot */
+      .x-js .x-rv { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease-out) var(--d, 0ms), transform 0.9s var(--ease-out) var(--d, 0ms); }
+      .x-js .x-rv.is-in { opacity: 1; transform: none; }
+      .x-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 50; background: var(--text-primary); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; pointer-events: none; }
+      .x-cursor { display: none; }
+      @media (hover: hover) and (pointer: fine) {
+        .x-cursor {
+          display: block; position: fixed; left: 0; top: 0; z-index: 60; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+          border-radius: 50%; background: #fff; mix-blend-mode: difference; pointer-events: none; opacity: 0;
+          transition: opacity 0.3s ease, width 0.3s var(--ease-out), height 0.3s var(--ease-out), margin 0.3s var(--ease-out);
+        }
+        .x-cursor.is-on { opacity: 1; }
+        .x-cursor.is-link { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .x-js .x-line > span, .x-js .x-intro__photo, .x-js .x-intro .head__eyebrow, .x-js .x-intro .head__sub, .x-js .x-intro__text > :not(.head), .x-marquee__track { animation: none; }
+        .x-marquee__track { flex-wrap: wrap; width: auto; }
+        .x-marquee__track .x-dup { display: none; }
+        .x-cursor { display: none; }
+        .photo-card__photos, .x-client__name { transition: none; }
+      }
+
+      .x-intro { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: 32px; align-items: center; }
+      .x-intro__photo { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: center top; border-radius: var(--r-l); display: block; }
+      .x-intro__text { display: flex; flex-direction: column; gap: 16px; }
+      @media (max-width: 640px) {
+        .x-intro { grid-template-columns: 1fr; gap: 20px; }
+        .x-intro__photo { max-width: 260px; }
+      }
+      .x-ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      .x-cta {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 52px; padding: 0 28px; border-radius: var(--r-pill);
+        background: var(--fill-primary); color: var(--text-primary-on);
+        font: var(--type-body); font-weight: var(--weight-bold); text-decoration: none;
+        transition: transform var(--dur-quick) var(--ease-out), opacity var(--dur-quick) ease;
+      }
+      .x-cta:hover { opacity: 0.88; }
+      .x-cta:active { transform: scale(0.97); }
+      .x-cta--ghost { background: var(--fill-primary-on); color: var(--text-primary); border: 1px solid var(--stroke-primary); }
+      .callout .x-cta { justify-self: start; }
+      .x-awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+      .x-award {
+        display: flex; gap: 18px; align-items: flex-start; padding: 24px;
+        border-radius: var(--r-l); background: var(--fill-primary); color: var(--text-primary-on);
+      }
+      .x-award__badge {
+        flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+        border: 1px solid currentColor; opacity: 0.9;
+      }
+      .x-award__badge svg { width: 24px; height: 24px; }
+      .x-award__kicker { font: var(--type-caption); text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; margin: 0 0 6px; }
+      .x-award__title { font: var(--type-heading); margin: 0 0 4px; }
+      .x-award__detail { font: var(--type-small); opacity: 0.8; margin: 0; }
+      .x-skills { display: grid; gap: 40px; }
+      .x-skills h3 { font: var(--type-label); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 14px; }
+      .x-tags { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+      .x-tags li { padding: 7px 16px; border-radius: var(--r-pill); border: 1px solid var(--stroke-secondary); font: var(--type-body); color: var(--text-primary); }
+      .x-brief { display: grid; gap: 16px; max-width: 760px; }
+      .x-brief__lead { font: var(--type-body); color: var(--text-secondary); margin: 0; }
+      .x-brief fieldset { margin: 0; padding: 24px; border: 0; border-radius: var(--r-l); background: var(--fill-tertiary); display: grid; gap: 18px; min-width: 0; }
+      .x-brief legend { float: left; width: 100%; padding: 0; font: var(--type-label); color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em; }
+      .x-brief__step { color: var(--text-primary); margin-right: 8px; }
+      .x-brief__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; }
+      .x-field { display: grid; gap: 8px; min-width: 0; }
+      .x-field > label, .x-field__q { font: var(--type-label); font-weight: var(--weight-medium); color: var(--text-primary); margin: 0; }
+      .x-field__req { color: var(--text-secondary); margin-left: 2px; }
+      .x-field__hint { font: var(--type-small); color: var(--text-secondary); font-weight: var(--weight-regular); }
+      .x-field input[type="text"], .x-field input[type="email"], .x-field input[type="url"], .x-field textarea, .x-field select {
+        width: 100%; box-sizing: border-box; min-height: 52px; padding: 13px 16px;
+        font: var(--type-body); font-size: 16px; color: var(--text-primary);
+        background: var(--fill-primary-on); border: 1px solid var(--stroke-secondary); border-radius: var(--r-s);
+        transition: border-color var(--dur-quick) ease, box-shadow var(--dur-quick) ease;
+        -webkit-appearance: none; appearance: none;
+      }
+      .x-field textarea { min-height: 104px; resize: vertical; line-height: 1.45; }
+      .x-field select {
+        padding-right: 44px; cursor: pointer;
+        background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+        background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat;
+      }
+      .x-field input::placeholder, .x-field textarea::placeholder { color: var(--text-secondary); opacity: 0.8; }
+      .x-field input:focus, .x-field textarea:focus, .x-field select:focus { outline: none; border-color: var(--stroke-primary); box-shadow: 0 0 0 3px var(--stroke-secondary); }
+      .x-brief.is-checked .x-field :is(input, textarea):invalid { border-color: var(--fill-system-red); }
+      .x-field__err { display: none; font: var(--type-small); color: var(--fill-system-red); }
+      .x-brief.is-checked .x-field :is(input, textarea):invalid ~ .x-field__err { display: block; }
+      .x-opts { display: flex; flex-wrap: wrap; gap: 10px; }
+      .x-opt { position: relative; display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 18px; border-radius: var(--r-pill); border: 1px solid var(--stroke-secondary); background: var(--fill-primary-on); font: var(--type-body); color: var(--text-primary); cursor: pointer; transition: background var(--dur-quick) ease, color var(--dur-quick) ease, border-color var(--dur-quick) ease; }
+      .x-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+      .x-opt:has(input:checked) { background: var(--fill-primary); color: var(--text-primary-on); border-color: var(--fill-primary); }
+      .x-opt:has(input:focus-visible) { box-shadow: 0 0 0 3px var(--stroke-primary); }
+      .x-brief__send { display: grid; gap: 14px; padding: 24px; border-radius: var(--r-l); border: 1px solid var(--stroke-secondary); }
+      .x-brief__status { font: var(--type-body); color: var(--text-secondary); margin: 0; }
+      .x-brief__status strong { color: var(--text-primary); }
+      .x-ctas[hidden], .x-cta[hidden] { display: none; }
+      .x-brief.is-sent fieldset, .x-brief.is-sent .x-brief__lead { display: none; }
+      button.x-cta[disabled] { opacity: 0.5; cursor: progress; }
+      .x-cta[aria-disabled="true"] { opacity: 0.35; pointer-events: none; cursor: default; }
+      button.x-cta { border: 0; cursor: pointer; }
+      button.x-cta.x-cta--ghost { border: 1px solid var(--stroke-primary); }
+      .x-slider { position: relative; }
+      .x-slider__nav { display: flex; justify-content: flex-end; gap: 8px; margin: 0 0 12px; }
+      .x-slider__btn { width: var(--tap); height: var(--tap); display: grid; place-items: center; padding: 0; border: 1px solid var(--stroke-primary); border-radius: var(--r-pill); background: var(--fill-primary-on); color: var(--text-primary); cursor: pointer; transition: background var(--dur-quick) var(--ease-out), opacity var(--dur-quick) var(--ease-out); }
+      .x-slider__btn:hover:not(:disabled) { background: var(--fill-tertiary); }
+      .x-slider__btn:disabled { opacity: 0.35; cursor: default; }
+      .x-slider__btn svg { width: 18px; height: 18px; }
+      .x-ugc {
+        --x-gap: 16px;
+        display: flex; gap: var(--x-gap); align-items: flex-start; list-style: none; margin: 0; padding: 0 0 4px;
+        overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; overscroll-behavior-y: auto; touch-action: pan-x pan-y;
+        scroll-snap-type: x mandatory; scroll-behavior: smooth;
+        scrollbar-width: none; -ms-overflow-style: none;
+      }
+      .x-ugc::-webkit-scrollbar { display: none; }
+      .x-ugc__item { margin: 0; display: grid; gap: 10px; align-content: start; flex: 0 0 calc((100% - 3 * var(--x-gap)) / 3.4); scroll-snap-align: start; min-width: 0; height: max-content; }
+      .x-ugc__item, .x-ugc__frame, .x-ugc__frame video, .x-ugc__poster { transform: none !important; transition: none; }
+      @media (max-width: 900px) { .x-ugc__item { flex-basis: calc((100% - 2 * var(--x-gap)) / 2.4); } }
+      @media (prefers-reduced-motion: reduce) { .x-ugc { scroll-behavior: auto; } }
+      .x-ugc__frame { position: relative; aspect-ratio: 9 / 16; border-radius: var(--r-l); overflow: hidden; background: var(--fill-tertiary); }
+      .x-ugc__poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+      .x-ugc__frame video { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; background: transparent; }
+      .x-ugc__cap { font: var(--type-label); font-weight: var(--weight-medium); color: var(--text-primary); margin: 0; }
+      .x-ugc__tag { font: var(--type-small); color: var(--text-secondary); margin: 2px 0 0; display: block; font-weight: var(--weight-regular); }
+      @media (max-width: 640px) {
+        .x-ugc { --x-gap: 12px; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 4px; scroll-padding: 0 var(--gutter); }
+        .x-ugc__item { flex-basis: calc((100% - var(--x-gap)) / 1.3); }
+      }
+      @media (max-width: 640px) {
+        .x-brief fieldset, .x-brief__send { padding: 18px; }
+        .x-brief .x-ctas .x-cta { flex: 1 1 100%; }
+      }
+      /* Language switch in the nav pill */
+      .x-lang { flex: none; display: flex; align-items: center; gap: 2px; padding: 0 2px; border-radius: var(--r-pill); background: var(--fill-primary-on); color: var(--text-primary); font: var(--type-label); }
+      .x-lang button { min-width: 36px; min-height: 36px; padding: 0 8px; border: 0; border-radius: var(--r-pill); background: var(--fill-primary-on); color: var(--text-primary); font: inherit; cursor: pointer; }
+      .x-lang button:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .x-lang button[aria-pressed="true"] { background: var(--fill-primary); color: var(--text-primary-on); font-weight: var(--weight-bold); text-decoration: underline; text-underline-offset: 3px; cursor: default; }
+      @media (max-width: 599px) { .x-lang button { min-width: var(--tap); min-height: var(--tap); } }
+    </style>
+  </head>
+  <body>
+    <div class="x-progress" aria-hidden="true"></div>
+    <div class="x-cursor" aria-hidden="true"></div>
+    <div class="page" id="top">
+      <header class="nav glass" data-auto></header>
+      <main class="main">
+        <section class="section" id="sobre-mi" data-nav="Sobre mí">
+          <div class="x-intro">
+            <img class="x-intro__photo" src="agustina-portrait.jpg" alt="Retrato de Agustina Munich" />
+            <div class="x-intro__text">
+              <div class="head">
+                <p class="head__eyebrow" data-i18n="about-eb"><span class="x-num">00</span> — Sobre mí</p>
+                <h1 class="x-intro__title"><span class="x-line"><span data-i18n="about-h">¡Hola! Soy Agustina Munich.</span></span></h1>
+                <p class="head__sub" data-i18n="about-sub">Diseño Gráfico - Branding · Fotografía · Retoque · Audiovisual · Storytelling visual - Dirección de arte</p>
+              </div>
+              <div class="prose">
+                <p data-i18n="about-p">Soy Diseñadora Gráfica egresada de FADU, UBA. Me gusta trabajar en proyectos que combinan diseño, imagen y comunicación. Tengo experiencia en el desarrollo de identidades visuales, campañas, fotografía y contenido audiovisual para distintos rubros.</p>
+              </div>
+              <div class="x-ctas">
+                <a class="x-cta" href="#trabajemos" data-i18n="cta-talk">Hablemos</a>
+                <a class="x-cta x-cta--ghost" href="https://wa.me/5491163786441" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="x-statement">
+          <p data-x-lines data-i18n="statement">Diseño, imagen y comunicación para construir marcas con <em>identidad</em>.</p>
+        </div>
+
+        <section class="section" id="proyectos" data-nav="Proyectos">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="proj-eb"><span class="x-num">01</span> — Proyectos</p>
+            <h2 data-i18n="proj-h">Proyectos seleccionados</h2>
+            <p class="head__sub" data-i18n="proj-sub">Una selección de trabajos que exploran distintas formas de comunicar: identidad, campañas, diseño de producto y contenido visual.</p>
+          </div>
+          <div class="photo-cards">
+            <article class="photo-card" id="adimensional">
+              <div class="photo-card__stage"><div class="photo-card__photos"><img src="p2.jpg" alt="ADIMENSIONAL 3D, fotografía publicitaria" loading="lazy" /></div></div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>ADIMENSIONAL 3D</h3></div>
+                <p class="photo-card__meta" data-i18n="m-adim">Fotografía publicitaria (Cátedra Gallo, FADU) · 2026</p>
+                <a class="link" href="https://www.behance.net/gallery/249260209/Fotografia-Publicitaria-ADIMENSIONAL-3D" target="_blank" rel="noopener" data-i18n="behance">Ver en Behance</a>
+              </div>
+            </article>
+            <article class="photo-card" id="in-your-dreams">
+              <div class="photo-card__stage"><div class="photo-card__photos"><img src="p5.png" alt="in your dreams SS27 — Sofía Sarkany" loading="lazy" /></div></div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>in your dreams SS27 — Sofía Sarkany</h3></div>
+                <p class="photo-card__meta" data-i18n="m-fashion">Campaña de moda · 2026</p>
+                <a class="link" href="https://www.behance.net/gallery/256434831/in-your-dreams-ss27-sofia-sarkany" target="_blank" rel="noopener" data-i18n="behance">Ver en Behance</a>
+              </div>
+            </article>
+            <article class="photo-card" id="shoe-collection">
+              <div class="photo-card__stage"><div class="photo-card__photos"><img src="p6.jpg" alt="The shoe collection — Sofía Sarkany" loading="lazy" /></div></div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>The shoe collection — Sofía Sarkany</h3></div>
+                <p class="photo-card__meta" data-i18n="m-product">Fotografía de producto · 2026</p>
+                <a class="link" href="https://www.behance.net/gallery/255804459/The-shoe-collection-Sofia-Sarkany" target="_blank" rel="noopener" data-i18n="behance">Ver en Behance</a>
+              </div>
+            </article>
+            <article class="photo-card" id="footwear">
+              <div class="photo-card__stage"><div class="photo-card__photos"><img src="p3.jpg" alt="Sofía Sarkany Footwear Campaign" loading="lazy" /></div></div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Sofía Sarkany Footwear Campaign</h3></div>
+                <p class="photo-card__meta" data-i18n="m-product">Fotografía de producto · 2026</p>
+                <a class="link" href="https://www.behance.net/gallery/247266933/Sofia-Sarkany-Footwear-Campaign" target="_blank" rel="noopener" data-i18n="behance">Ver en Behance</a>
+              </div>
+            </article>
+            <article class="photo-card" id="puntopet">
+              <div class="photo-card__stage"><div class="photo-card__photos"><img src="p1.jpg" alt="PuntoPet — Pet Shop Branding" loading="lazy" /></div></div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>PuntoPet — Pet Shop Branding</h3></div>
+                <p class="photo-card__meta">Branding · 2026</p>
+                <a class="link" href="https://www.behance.net/gallery/258461341/Pet-Shop-Branding-PuntoPet" target="_blank" rel="noopener" data-i18n="behance">Ver en Behance</a>
+              </div>
+            </article>
+            <article class="photo-card" id="iris">
+              <div class="photo-card__stage"><div class="photo-card__photos"><img src="p4.jpg" alt="IRIS 01, branding y packaging" loading="lazy" /></div></div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>IRIS 01</h3></div>
+                <p class="photo-card__meta" data-i18n="m-iris">Branding y packaging · 2026</p>
+                <a class="link" href="https://www.behance.net/gallery/243481059/IRIS-01-Branding-Packaging" target="_blank" rel="noopener" data-i18n="behance">Ver en Behance</a>
+              </div>
+            </article>
+            <article class="photo-card" id="girls-club">
+              <div class="photo-card__stage"><div class="photo-card__photos"><img src="p12.jpg" alt="GIRLS CLUB — Sofía Sarkany" loading="lazy" /></div></div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>GIRLS CLUB — Sofía Sarkany</h3></div>
+                <p class="photo-card__meta" data-i18n="m-fashion">Campaña de moda · 2026</p>
+                <a class="link" href="https://www.behance.net/gallery/251419727/GIRLS-CLUB-Sofia-Sarkany" target="_blank" rel="noopener" data-i18n="behance">Ver en Behance</a>
+              </div>
+            </article>
+            <article class="photo-card" id="strike">
+              <div class="photo-card__stage"><div class="photo-card__photos"><img src="p10.jpg" alt="Strike Silencioso, editorial" loading="lazy" /></div></div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Strike Silencioso</h3></div>
+                <p class="photo-card__meta" data-i18n="m-strike">Editorial (Cátedra Gallo, FADU) · 2026</p>
+                <a class="link" href="https://www.behance.net/gallery/251405915/Strike-Silencioso-Catedra-Gallo" target="_blank" rel="noopener" data-i18n="behance">Ver en Behance</a>
+              </div>
+            </article>
+            <article class="photo-card" id="geba">
+              <div class="photo-card__stage"><div class="photo-card__photos"><img src="p7.jpg" alt="Club GEBA, identidad institucional" loading="lazy" /></div></div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Club GEBA</h3></div>
+                <p class="photo-card__meta" data-i18n="m-geba">Identidad institucional · 2025</p>
+                <a class="link" href="https://www.behance.net/gallery/237987643/Club-GEBA-Diseno-de-Identidad-Institucional" target="_blank" rel="noopener" data-i18n="behance">Ver en Behance</a>
+              </div>
+            </article>
+            <article class="photo-card" id="basket-case">
+              <div class="photo-card__stage"><div class="photo-card__photos"><img src="p11.jpg" alt="Basket Case, brand guidelines" loading="lazy" /></div></div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Basket Case</h3></div>
+                <p class="photo-card__meta">Brand guidelines · 2025</p>
+                <a class="link" href="https://www.behance.net/gallery/230437019/Basket-Case-Brand-Guidelines" target="_blank" rel="noopener" data-i18n="behance">Ver en Behance</a>
+              </div>
+            </article>
+            <article class="photo-card" id="sport-kits">
+              <div class="photo-card__stage"><div class="photo-card__photos"><img src="p8.jpg" alt="Sport Kits — La Puissânce" loading="lazy" /></div></div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>Sport Kits — La Puissânce</h3></div>
+                <p class="photo-card__meta" data-i18n="m-sport">Packaging y producto · 2025</p>
+                <a class="link" href="https://www.behance.net/gallery/230095411/Sport-Kits-La-Puissance" target="_blank" rel="noopener" data-i18n="behance">Ver en Behance</a>
+              </div>
+            </article>
+            <article class="photo-card" id="innofashion">
+              <div class="photo-card__stage"><div class="photo-card__photos"><img src="p9.png" alt="INNOFASHION BA — Belluccia 3, evento efímero" loading="lazy" /></div></div>
+              <div class="photo-card__body">
+                <div class="photo-card__head"><h3>INNOFASHION BA — Belluccia 3</h3></div>
+                <p class="photo-card__meta" data-i18n="m-inno">Evento efímero / gráfica · 2024</p>
+                <a class="link" href="https://www.behance.net/gallery/215356163/INNOFASHION-BA-BELLUCCIA-3-Evento-Efimero" target="_blank" rel="noopener" data-i18n="behance">Ver en Behance</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="ugc" data-nav="UGC">
+          <div class="head">
+            <p class="head__eyebrow"><span class="x-num">02</span> — UGC</p>
+            <h2 data-i18n="ugc-h">Contenido en movimiento</h2>
+            <p class="head__sub" data-i18n="ugc-sub">Edición de video, piezas digitales y contenido audiovisual pensado para captar la atención y conectar con distintas audiencias.</p>
+          </div>
+          <div class="x-slider">
+            <div class="x-slider__nav">
+              <button type="button" class="x-slider__btn" data-dir="-1" aria-controls="ugc-track" aria-label="Video anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <button type="button" class="x-slider__btn" data-dir="1" aria-controls="ugc-track" aria-label="Video siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+          <div class="x-ugc" id="ugc-track" role="region" aria-label="Videos" tabindex="0">
+            <figure class="x-ugc__item">
+              <div class="x-ugc__frame"><img class="x-ugc__poster" src="ugc-1-poster.jpg" alt="" loading="lazy" /><video src="ugc-1.mp4" controls muted playsinline loop preload="none" aria-label="Pauta — Scan outfit"></video></div>
+            </figure>
+            <figure class="x-ugc__item">
+              <div class="x-ugc__frame"><img class="x-ugc__poster" src="reel-2-poster.jpg" alt="" loading="lazy" /><video src="reel-2.mp4" controls muted playsinline loop preload="none" aria-label="Reel 2"></video></div>
+            </figure>
+            <figure class="x-ugc__item">
+              <div class="x-ugc__frame"><img class="x-ugc__poster" src="teaser-poster.jpg" alt="" loading="lazy" /><video src="teaser.mp4" controls muted playsinline loop preload="none" aria-label="Teaser"></video></div>
+            </figure>
+            <figure class="x-ugc__item">
+              <div class="x-ugc__frame"><img class="x-ugc__poster" src="ugc-3-poster.jpg" alt="" loading="lazy" /><video src="ugc-3.mp4" controls muted playsinline loop preload="none" aria-label="Video genérico — promo"></video></div>
+            </figure>
+            <figure class="x-ugc__item">
+              <div class="x-ugc__frame"><img class="x-ugc__poster" src="ugc-2-poster.jpg" alt="" loading="lazy" /><video src="ugc-2.mp4" controls muted playsinline loop preload="none" aria-label="Pauta — UGC calzado"></video></div>
+            </figure>
+            <figure class="x-ugc__item">
+              <div class="x-ugc__frame"><img class="x-ugc__poster" src="reel-1-poster.jpg" alt="" loading="lazy" /><video src="reel-1.mp4" controls muted playsinline loop preload="none" aria-label="Reel 1"></video></div>
+            </figure>
+            <figure class="x-ugc__item">
+              <div class="x-ugc__frame"><img class="x-ugc__poster" src="reel-3-poster.jpg" alt="" loading="lazy" /><video src="reel-3.mp4" controls muted playsinline loop preload="none" aria-label="Reel 3"></video></div>
+            </figure>
+            <figure class="x-ugc__item">
+              <div class="x-ugc__frame"><img class="x-ugc__poster" src="reel-4-poster.jpg" alt="" loading="lazy" /><video src="reel-4.mp4" controls muted playsinline loop preload="none" aria-label="Reel 4"></video></div>
+            </figure>
+            <figure class="x-ugc__item">
+              <div class="x-ugc__frame"><img class="x-ugc__poster" src="reel-5-poster.jpg" alt="" loading="lazy" /><video src="reel-5.mp4" controls muted playsinline loop preload="none" aria-label="Reel 5"></video></div>
+            </figure>
+            <figure class="x-ugc__item">
+              <div class="x-ugc__frame"><img class="x-ugc__poster" src="reel-6-poster.jpg" alt="" loading="lazy" /><video src="reel-6.mp4" controls muted playsinline loop preload="none" aria-label="Reel 6"></video></div>
+            </figure>
+            <figure class="x-ugc__item">
+              <div class="x-ugc__frame"><img class="x-ugc__poster" src="indumentaria-poster.jpg" alt="" loading="lazy" /><video src="indumentaria.mp4" controls muted playsinline loop preload="none" aria-label="Video indumentaria"></video></div>
+            </figure>
+            <figure class="x-ugc__item">
+              <div class="x-ugc__frame"><img class="x-ugc__poster" src="promo-50-40-34-poster.jpg" alt="" loading="lazy" /><video src="promo-50-40-34.mp4" controls muted playsinline loop preload="none" aria-label="Promo 50 40 34"></video></div>
+            </figure>
+          </div>
+          </div>
+        </section>
+
+        <div class="x-marquee" aria-hidden="true">
+          <div class="x-marquee__track" data-i18n="marquee">
+            <span>Dirección de arte</span><span>Branding</span><span>Campañas</span><span>Storytelling visual</span><span>Fotografía</span><span>Producción audiovisual</span><span>Packaging</span><span>Motion graphics</span><span>Diseño editorial</span><span>Retoque</span>
+            <span class="x-dup">Dirección de arte</span><span class="x-dup">Branding</span><span class="x-dup">Campañas</span><span class="x-dup">Storytelling visual</span><span class="x-dup">Fotografía</span><span class="x-dup">Producción audiovisual</span><span class="x-dup">Packaging</span><span class="x-dup">Motion graphics</span><span class="x-dup">Diseño editorial</span><span class="x-dup">Retoque</span>
+          </div>
+        </div>
+
+        <section class="section x-band" id="clientes" aria-labelledby="clientes-t">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="cli-eb"><span class="x-num">03</span> — Clientes</p>
+            <h2 id="clientes-t" data-i18n="cli-h">Marcas con las que trabajé.</h2>
+          </div>
+          <ul class="x-clients">
+            <li class="x-client"><span class="x-client__name">Ricky Sarkany</span></li>
+            <li class="x-client"><span class="x-client__name">Sofía Sarkany</span></li>
+            <li class="x-client"><span class="x-client__name">Diesel</span></li>
+            <li class="x-client"><span class="x-client__name">Swatch</span></li>
+            <li class="x-client"><span class="x-client__name">MCM</span></li>
+            <li class="x-client"><span class="x-client__name">Prada Beauty</span></li>
+            <li class="x-client"><span class="x-client__name">Basket Case</span></li>
+            <li class="x-client"><span class="x-client__name">Fist Bump</span></li>
+            <li class="x-client"><span class="x-client__name">Adimensional 3D</span></li>
+            <li class="x-client"><span class="x-client__name">Mative Agency</span></li>
+            <li class="x-client"><span class="x-client__name">La Puissânce</span></li>
+            <li class="x-client"><span class="x-client__name">BLACKBOX.AI</span></li>
+          </ul>
+        </section>
+
+        <section class="section" id="experiencia" data-nav="Experiencia">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="exp-eb"><span class="x-num">04</span> — Experiencia</p>
+            <h2 data-i18n="exp-h">Diseño, dirección de arte y contenido, dentro de marca y en agencia.</h2>
+          </div>
+          <ol class="timeline">
+            <li>
+              <p class="timeline__when" data-i18n="exp-w1">Ago 2025 – Presente</p>
+              <div class="timeline__what" data-i18n="exp-1">
+                <p><strong>Diseñadora Gráfica y Fotógrafa — Sarkany, Buenos Aires</strong></p>
+                <ul>
+                  <li>Desarrollo de conceptos creativos, identidades visuales y key visuals para campañas.</li>
+                  <li>Diseño de piezas para redes sociales, e-commerce, publicidad y packaging.</li>
+                  <li>Fotografía de producto y still life de calzado y accesorios para e-commerce, redes y campañas: puesta de luces, styling de producto, dirección de arte de las tomas y retoque.</li>
+                  <li>Participación en producciones fotográficas y audiovisuales de campaña.</li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <p class="timeline__when" data-i18n="exp-w2">Dic 2025 – Ago 2026</p>
+              <div class="timeline__what" data-i18n="exp-2">
+                <p><strong>Diseñadora Gráfica Freelance — Mative Agency</strong></p>
+                <ul>
+                  <li>Propuestas visuales para marcas internacionales.</li>
+                  <li>Presentaciones comerciales, campañas digitales y contenido publicitario.</li>
+                  <li>Dirección de arte y storytelling visual multiformato orientado al retail.</li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <p class="timeline__when" data-i18n="exp-w3">Abr 2025 – Ago 2025</p>
+              <div class="timeline__what" data-i18n="exp-3">
+                <p><strong>Diseñadora Gráfica y Audiovisual — La Puissânce, Buenos Aires</strong></p>
+                <ul>
+                  <li>Diseño gráfico y audiovisual para la marca de cuidado personal deportivo.</li>
+                  <li>Desarrollo de packaging y kits de producto (Sport Kits), contenido para redes sociales y campañas de email marketing.</li>
+                  <li>Diseño de folletería, cartelería y materiales promocionales para puntos de venta.</li>
+                  <li>Edición y adaptación de videos para redes y distintos canales de comunicación.</li>
+                </ul>
+              </div>
+            </li>
+            <li>
+              <p class="timeline__when" data-i18n="exp-w4">Nov 2023 – Dic 2025</p>
+              <div class="timeline__what" data-i18n="exp-4">
+                <p><strong>Diseñadora Multimedia y Social Media Manager — BLACKBOX.AI, Singapur (remoto)</strong></p>
+                <ul>
+                  <li>Contenido visual para redes.</li>
+                  <li>Gestión de plataformas y planificación de contenidos.</li>
+                </ul>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section class="section" id="logros" data-nav="Logros">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="ach-eb"><span class="x-num">05</span> — Logros</p>
+            <h2 data-i18n="ach-h">Logros y reconocimientos</h2>
+          </div>
+          <ul class="x-awards">
+            <li class="x-award">
+              <span class="x-award__badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span>
+              <div>
+                <p class="x-award__kicker" data-i18n="ach-k1">Dic. 2024</p>
+                <p class="x-award__title" data-i18n="ach-best">Mejor promedio</p>
+                <p class="x-award__detail" data-i18n="ach-d1">Diseño Gráfico, nivel 3 · Cátedra Belluccia (FADU-UBA)</p>
+              </div>
+            </li>
+            <li class="x-award">
+              <span class="x-award__badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span>
+              <div>
+                <p class="x-award__kicker" data-i18n="ach-k2">Dic. 2026</p>
+                <p class="x-award__title" data-i18n="ach-best">Mejor promedio</p>
+                <p class="x-award__detail" data-i18n="ach-d2">Diseño Gráfico, nivel 4 · Cátedra Belluccia (FADU-UBA)</p>
+              </div>
+            </li>
+            <li class="x-award">
+              <span class="x-award__badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="M8.5 13l-1.5 8 5-2.5 5 2.5-1.5-8"/></svg></span>
+              <div>
+                <p class="x-award__kicker" data-i18n="ach-k3">Dic 2025</p>
+                <p class="x-award__title">Inside LVMH Certificate</p>
+                <p class="x-award__detail" data-i18n="ach-d3">Grupo LVMH · Especialización en Creation &amp; Branding y Retail &amp; Customer Experience</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="section" id="especialidades" data-nav="Especialidades">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="sk-eb"><span class="x-num">06</span> — Especialidades</p>
+            <h2 data-i18n="sk-h">Del concepto a la pieza final.</h2>
+          </div>
+          <div class="x-skills">
+            <div>
+              <h3 data-i18n="sk-h3">Especialidades</h3>
+              <ul class="x-tags" data-i18n="sk-list">
+                <li>Dirección de arte</li>
+                <li>Conceptualización creativa</li>
+                <li>Branding</li>
+                <li>Desarrollo de campañas</li>
+                <li>Storytelling visual</li>
+                <li>Fotografía</li>
+                <li>Producción audiovisual</li>
+                <li>Diseño digital</li>
+                <li>Packaging</li>
+                <li>Vidrieras</li>
+                <li>Retoque fotográfico</li>
+                <li>Edición de video</li>
+                <li>Motion graphics</li>
+                <li>Diseño editorial</li>
+                <li>Ilustración digital</li>
+                <li>Generación de fotografías y contenido con IA</li>
+              </ul>
+            </div>
+            <div>
+              <h3 data-i18n="sw-h3">Software e IA</h3>
+              <ul class="x-tags">
+                <li>Photoshop</li>
+                <li>Illustrator</li>
+                <li>InDesign</li>
+                <li>Lightroom</li>
+                <li>After Effects</li>
+                <li>Premiere Pro</li>
+                <li>Figma</li>
+                <li>CapCut</li>
+                <li>Firefly</li>
+                <li>Gemini</li>
+                <li>ChatGPT</li>
+                <li>Claude</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="formacion" data-nav="Formación">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="edu-eb"><span class="x-num">07</span> — Formación</p>
+            <h2 data-i18n="edu-h">Formación e idiomas</h2>
+          </div>
+          <div class="cards">
+            <div>
+              <h3 data-i18n="edu-h3">Formación</h3>
+              <ul data-i18n="edu-list">
+                <li>Diplomatura en Proyectos de Comunicación Audiovisual, UNSAM (2027)</li>
+                <li>Diseño Gráfico, FADU-UBA (2019–2026)</li>
+                <li>Bachiller en Economía y Administración, Instituto Maipú</li>
+              </ul>
+            </div>
+            <div>
+              <h3 data-i18n="lang-h3">Idiomas</h3>
+              <ul data-i18n="lang-list">
+                <li>Español <span class="pill">Nativo</span></li>
+                <li>Inglés <span class="pill">Avanzado</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="trabajemos" data-nav="Brief">
+          <div class="head">
+            <p class="head__eyebrow"><span class="x-num">08</span> — Brief</p>
+            <h2 data-i18n="br-h">Trabajemos juntos</h2>
+            <p class="head__sub" data-i18n="br-sub">Contame un poco sobre tu proyecto y te respondo en menos de 24 h.</p>
+          </div>
+          <form class="x-brief" id="brief" novalidate>
+            <p class="x-brief__lead" data-i18n="br-lead">Los campos con * son obligatorios. Lleva unos 3 minutos.</p>
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none" />
+
+            <fieldset>
+              <legend data-i18n="lg-1"><span class="x-brief__step">01</span>Sobre vos</legend>
+              <div class="x-brief__row">
+                <div class="x-field">
+                  <label for="b-nombre" data-i18n="l-nombre">Nombre y apellido<span class="x-field__req">*</span></label>
+                  <input type="text" id="b-nombre" name="nombre" data-q="Nombre y apellido" autocomplete="name" required />
+                  <span class="x-field__err" data-i18n="e-nombre">Completá tu nombre.</span>
+                </div>
+                <div class="x-field">
+                  <label for="b-marca" data-i18n="l-marca">Nombre de la marca o empresa<span class="x-field__req">*</span></label>
+                  <input type="text" id="b-marca" name="marca" data-q="Marca o empresa" autocomplete="organization" required />
+                  <span class="x-field__err" data-i18n="e-marca">Completá el nombre de la marca.</span>
+                </div>
+                <div class="x-field">
+                  <label for="b-contacto" data-i18n="l-contacto">Email o WhatsApp de contacto<span class="x-field__req">*</span></label>
+                  <input type="text" id="b-contacto" name="contacto" data-q="Contacto" autocomplete="email" placeholder="tu@mail.com o +54 9 11…" data-i18n-placeholder="ph-contacto" required />
+                  <span class="x-field__err" data-i18n="e-contacto">Dejame un mail o WhatsApp.</span>
+                </div>
+                <div class="x-field">
+                  <label for="b-web" data-i18n="l-web">Web o Instagram <span class="x-field__hint">(opcional)</span></label>
+                  <input type="text" id="b-web" name="web" data-q="Web o Instagram" placeholder="@tumarca" data-i18n-placeholder="ph-web" />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend data-i18n="lg-2"><span class="x-brief__step">02</span>El proyecto</legend>
+              <div class="x-field" role="group" aria-labelledby="b-necesitas">
+                <p class="x-field__q" id="b-necesitas" data-i18n="q-need">¿Qué necesitás? <span class="x-field__hint">(podés elegir varias)</span></p>
+                <div class="x-opts">
+                  <label class="x-opt"><input type="checkbox" name="necesita" value="Identidad de marca / logo" /><span data-i18n="o-identity">Identidad de marca / logo</span></label>
+                  <label class="x-opt"><input type="checkbox" name="necesita" value="Rediseño de marca" /><span data-i18n="o-redesign">Rediseño de marca</span></label>
+                  <label class="x-opt"><input type="checkbox" name="necesita" value="Redes sociales" /><span data-i18n="o-social">Redes sociales</span></label>
+                  <label class="x-opt"><input type="checkbox" name="necesita" value="Campaña / key visual" /><span data-i18n="o-campaign">Campaña / key visual</span></label>
+                  <label class="x-opt"><input type="checkbox" name="necesita" value="Packaging" />Packaging</label>
+                  <label class="x-opt"><input type="checkbox" name="necesita" value="Fotografía / video" /><span data-i18n="o-photo">Fotografía / video</span></label>
+                  <label class="x-opt"><input type="checkbox" name="necesita" value="Presentación comercial" /><span data-i18n="o-pres">Presentación comercial</span></label>
+                  <label class="x-opt"><input type="checkbox" name="necesita" value="Otro" /><span data-i18n="o-other">Otro</span></label>
+                </div>
+              </div>
+              <div class="x-field">
+                <label for="b-objetivo" data-i18n="l-objetivo">¿Cuál es el objetivo principal del proyecto?<span class="x-field__req">*</span></label>
+                <textarea id="b-objetivo" name="objetivo" data-q="Objetivo principal" rows="3" required></textarea>
+                <span class="x-field__err" data-i18n="e-objetivo">Contame el objetivo del proyecto.</span>
+              </div>
+              <div class="x-field">
+                <label for="b-diferencia" data-i18n="l-diferencia">Describí tu marca y lo que la diferencia en una frase</label>
+                <textarea id="b-diferencia" name="diferencia" data-q="La marca en una frase" rows="2"></textarea>
+              </div>
+              <div class="x-brief__row">
+                <div class="x-field">
+                  <label for="b-publico" data-i18n="l-publico">¿A quién le hablás? <span class="x-field__hint">Público objetivo y rango de edad</span></label>
+                  <input type="text" id="b-publico" name="publico" data-q="Público objetivo" placeholder="Ej.: mujeres de 25 a 40" data-i18n-placeholder="ph-publico" />
+                </div>
+                <div class="x-field">
+                  <label for="b-referentes" data-i18n="l-referentes">¿Hay alguna marca o competidor que admires? ¿Por qué? <span class="x-field__hint">(opcional)</span></label>
+                  <input type="text" id="b-referentes" name="referentes" data-q="Marcas que admira" />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend data-i18n="lg-3"><span class="x-brief__step">03</span>Tiempos y presupuesto</legend>
+              <div class="x-brief__row">
+                <div class="x-field">
+                  <label for="b-fecha" data-i18n="l-fecha">Fecha límite <span class="x-field__hint">(opcional)</span></label>
+                  <input type="text" id="b-fecha" name="fecha" data-q="Fecha límite" placeholder="Ej.: 15 de mayo" data-i18n-placeholder="ph-fecha" />
+                </div>
+                <div class="x-field">
+                  <label for="b-presupuesto" data-i18n="l-presupuesto">Presupuesto estimado</label>
+                  <select id="b-presupuesto" name="presupuesto" data-q="Presupuesto estimado">
+                    <option value="A definir" data-i18n="b-0">A definir</option>
+                    <option value="Menos de USD 300" data-i18n="b-1">Menos de USD 300</option>
+                    <option value="USD 300–800">USD 300–800</option>
+                    <option value="USD 800–1.500" data-i18n="b-3">USD 800–1.500</option>
+                    <option value="Más de USD 1.500" data-i18n="b-4">Más de USD 1.500</option>
+                  </select>
+                </div>
+              </div>
+              <div class="x-field">
+                <label for="b-extra" data-i18n="l-extra">¿Algo más que deba saber? <span class="x-field__hint">(opcional)</span></label>
+                <textarea id="b-extra" name="extra" data-q="Algo más" rows="3"></textarea>
+              </div>
+            </fieldset>
+
+            <div class="x-brief__send" aria-live="polite">
+              <p class="x-brief__status" id="brief-status">Completá los campos obligatorios para enviar tu brief.</p>
+              <div class="x-ctas">
+                <button type="submit" class="x-cta" id="brief-send" data-i18n="send">Enviar brief</button>
+              </div>
+              <div class="x-ctas" id="brief-fallback" hidden>
+                <a class="x-cta" id="brief-mail" href="mailto:agusmunich@hotmail.com">Email</a>
+                <a class="x-cta x-cta--ghost" id="brief-wa" href="https://wa.me/5491163786441" target="_blank" rel="noopener">WhatsApp</a>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <section class="section" id="contacto" data-nav="Contacto">
+          <div class="head">
+            <p class="head__eyebrow" data-i18n="ct-eb"><span class="x-num">09</span> — Contacto</p>
+            <h2 data-i18n="ct-h">¿Una campaña, una marca o una producción?</h2>
+            <p class="head__sub">agusmunich@hotmail.com</p>
+          </div>
+          <a class="x-bigcta" href="mailto:agusmunich@hotmail.com"><span data-i18n="cta-talk">Hablemos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div class="x-ctas">
+            <a class="x-cta" href="mailto:agusmunich@hotmail.com">Email</a>
+            <a class="x-cta x-cta--ghost" href="https://wa.me/5491163786441" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+          <div class="links">
+            <a class="btn" href="https://www.behance.net/agustinamunich" target="_blank" rel="noopener">Behance</a>
+            <a class="btn" href="https://www.linkedin.com/in/agustina-munich" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="hark.js"></script>
+    <script src="hark-cards.js"></script>
+    <script>
+      /* ES / EN switch. Spanish is the markup; English lives here. The choice is kept in memory only. */
+      (function () {
+        var mq = ["Art direction", "Branding", "Campaigns", "Visual storytelling", "Photography", "Audiovisual production", "Packaging", "Motion graphics", "Editorial design", "Retouching"];
+        var opt = ' <span class="x-field__hint">(optional)</span>';
+        var req = '<span class="x-field__req">*</span>';
+        var EN = {
+          "about-eb": '<span class="x-num">00</span> — About me',
+          "about-h": "Hi! I’m Agustina Munich.",
+          "about-sub": "Graphic Design - Branding · Photography · Retouching · Audiovisual · Visual storytelling - Art direction",
+          "about-p": "I’m a Graphic Designer, graduated from FADU, UBA. I love working on projects that bring together design, image and communication. I have experience developing visual identities, campaigns, photography and audiovisual content across different industries.",
+          "cta-talk": "Let’s talk",
+          "statement": "Design, image and communication to build brands with <em>identity</em>.",
+          "proj-eb": '<span class="x-num">01</span> — Projects',
+          "proj-h": "Selected projects",
+          "proj-sub": "A selection of work exploring different ways to communicate: identity, campaigns, product design and visual content.",
+          "behance": "View on Behance",
+          "m-fashion": "Fashion campaign · 2026",
+          "m-product": "Product photography · 2026",
+          "m-iris": "Branding and packaging · 2026",
+          "m-adim": "Advertising photography (Cátedra Gallo, FADU) · 2026",
+          "m-strike": "Editorial (Cátedra Gallo, FADU) · 2026",
+          "m-geba": "Institutional identity · 2025",
+          "m-sport": "Packaging and product · 2025",
+          "m-inno": "Ephemeral event / graphics · 2024",
+          "ugc-h": "Content in motion",
+          "ugc-sub": "Video editing, digital pieces and audiovisual content designed to capture attention and connect with different audiences.",
+          "marquee": mq.map(function (s) { return "<span>" + s + "</span>"; }).join("") + mq.map(function (s) { return '<span class="x-dup">' + s + "</span>"; }).join(""),
+          "cli-eb": '<span class="x-num">03</span> — Clients',
+          "cli-h": "Brands I’ve worked with.",
+          "exp-eb": '<span class="x-num">04</span> — Experience',
+          "exp-h": "Design, art direction and content, in-house and agency-side.",
+          "exp-w1": "Aug 2025 – Present",
+          "exp-w2": "Dec 2025 – Aug 2026",
+          "exp-w3": "Apr 2025 – Aug 2025",
+          "exp-w4": "Nov 2023 – Dec 2025",
+          "exp-1": "<p><strong>Graphic Designer and Photographer — Sarkany, Buenos Aires</strong></p><ul><li>Creative concepts, visual identities and key visuals for campaigns.</li><li>Design for social media, e-commerce, advertising and packaging.</li><li>Product and still-life photography of footwear and accessories for e-commerce, social and campaigns: lighting, product styling, art direction of the shots and retouching.</li><li>Part of the team on campaign photo and video productions.</li></ul>",
+          "exp-2": "<p><strong>Freelance Graphic Designer — Mative Agency</strong></p><ul><li>Visual proposals for international brands.</li><li>Sales presentations, digital campaigns and advertising content.</li><li>Art direction and multi-format visual storytelling for retail.</li></ul>",
+          "exp-3": "<p><strong>Graphic and Audiovisual Designer — La Puissânce, Buenos Aires</strong></p><ul><li>Graphic and audiovisual design for the sports personal-care brand.</li><li>Packaging and product kits (Sport Kits), social media content and email marketing campaigns.</li><li>Brochures, signage and promotional materials for points of sale.</li><li>Editing and adapting videos for social media and other communication channels.</li></ul>",
+          "exp-4": "<p><strong>Multimedia Designer and Social Media Manager — BLACKBOX.AI, Singapore (remote)</strong></p><ul><li>Visual content for social media.</li><li>Platform management and content planning.</li></ul>",
+          "ach-eb": '<span class="x-num">05</span> — Achievements',
+          "ach-h": "Achievements and recognition",
+          "ach-k1": "Dec. 2024",
+          "ach-k2": "Dec. 2026",
+          "ach-k3": "Dec 2025",
+          "ach-best": "Highest GPA",
+          "ach-d1": "Graphic Design, Level 3 · Cátedra Belluccia (FADU-UBA)",
+          "ach-d2": "Graphic Design, Level 4 · Cátedra Belluccia (FADU-UBA)",
+          "ach-d3": "LVMH Group · Specialization in Creation &amp; Branding and Retail &amp; Customer Experience",
+          "sk-eb": '<span class="x-num">06</span> — Specialties',
+          "sk-h": "From concept to finished piece.",
+          "sk-h3": "Specialties",
+          "sk-list": ["Art direction", "Creative concepting", "Branding", "Campaign development", "Visual storytelling", "Photography", "Audiovisual production", "Digital design", "Packaging", "Window displays", "Photo retouching", "Video editing", "Motion graphics", "Editorial design", "Digital illustration", "AI-generated photography and content"].map(function (s) { return "<li>" + s + "</li>"; }).join(""),
+          "sw-h3": "Software and AI",
+          "edu-eb": '<span class="x-num">07</span> — Education',
+          "edu-h": "Education and languages",
+          "edu-h3": "Education",
+          "edu-list": "<li>Postgraduate Diploma in Audiovisual Communication Projects, UNSAM (2027)</li><li>Graphic Design, FADU-UBA (2019–2026)</li><li>High school diploma in Economics and Business Administration, Instituto Maipú</li>",
+          "lang-h3": "Languages",
+          "lang-list": '<li>Spanish <span class="pill">Native</span></li><li>English <span class="pill">Advanced</span></li>',
+          "br-h": "Let’s work together",
+          "br-sub": "Tell me a little about your project and I’ll reply within 24 hours.",
+          "br-lead": "Fields marked * are required. It takes about 3 minutes.",
+          "lg-1": '<span class="x-brief__step">01</span>About you',
+          "lg-2": '<span class="x-brief__step">02</span>The project',
+          "lg-3": '<span class="x-brief__step">03</span>Timing and budget',
+          "l-nombre": "Full name" + req,
+          "e-nombre": "Please enter your name.",
+          "l-marca": "Brand or company name" + req,
+          "e-marca": "Please enter the brand name.",
+          "l-contacto": "Contact email or WhatsApp" + req,
+          "ph-contacto": "you@email.com or +54 9 11…",
+          "e-contacto": "Leave me an email or WhatsApp number.",
+          "l-web": "Website or Instagram" + opt,
+          "ph-web": "@yourbrand",
+          "q-need": 'What do you need? <span class="x-field__hint">(choose as many as you like)</span>',
+          "o-identity": "Brand identity / logo",
+          "o-redesign": "Brand redesign",
+          "o-social": "Social media",
+          "o-campaign": "Campaign / key visual",
+          "o-photo": "Photography / video",
+          "o-pres": "Sales presentation",
+          "o-other": "Other",
+          "l-objetivo": "What is the main goal of the project?" + req,
+          "e-objetivo": "Tell me the goal of the project.",
+          "l-diferencia": "Describe your brand and what sets it apart in one sentence",
+          "l-publico": 'Who are you speaking to? <span class="x-field__hint">Target audience and age range</span>',
+          "ph-publico": "E.g. women aged 25 to 40",
+          "l-referentes": "Is there a brand or competitor you admire? Why?" + opt,
+          "l-fecha": "Deadline" + opt,
+          "ph-fecha": "E.g. May 15",
+          "l-presupuesto": "Estimated budget",
+          "b-0": "To be defined",
+          "b-1": "Under USD 300",
+          "b-3": "USD 800–1,500",
+          "b-4": "Over USD 1,500",
+          "l-extra": "Anything else I should know?" + opt,
+          "send": "Send brief",
+          "ct-eb": '<span class="x-num">09</span> — Contact',
+          "ct-h": "A campaign, a brand or a production?"
+        };
+        var MSG = {
+          es: {
+            required: "Completá los campos obligatorios para enviar tu brief.",
+            ready: "Todo listo. Tocá “Enviar brief” y me llega directo al mail.",
+            sending: "Enviando tu brief…",
+            sendingBtn: "Enviando…",
+            send: "Enviar brief",
+            sent: "<strong>¡Gracias! Recibí tu brief y te respondo en menos de 24 h.</strong>",
+            fail: "<strong>No se pudo enviar.</strong> Escribime por mail o WhatsApp:"
+          },
+          en: {
+            required: "Fill in the required fields to send your brief.",
+            ready: "All set. Tap “Send brief” and it goes straight to my inbox.",
+            sending: "Sending your brief…",
+            sendingBtn: "Sending…",
+            send: "Send brief",
+            sent: "<strong>Thanks! I got your brief and will reply within 24 hours.</strong>",
+            fail: "<strong>It couldn’t be sent.</strong> Write to me by email or WhatsApp:"
+          }
+        };
+        var NAV = { "sobre-mi": "About", proyectos: "Projects", experiencia: "Experience", logros: "Achievements", especialidades: "Specialties", formacion: "Education", contacto: "Contact" };
+        var lang = "es";
+        window.xT = function (k) { return MSG[lang][k]; };
+
+        // The Spanish originals, read from the markup before anything changes it.
+        var els = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
+        var phs = Array.prototype.slice.call(document.querySelectorAll("[data-i18n-placeholder]"));
+        els.forEach(function (el) { el._es = el.innerHTML; });
+        phs.forEach(function (el) { el._es = el.getAttribute("placeholder") || ""; });
+
+        function apply(next) {
+          lang = next === "en" ? "en" : "es";
+          document.documentElement.lang = lang;
+          els.forEach(function (el) {
+            var v = lang === "en" ? EN[el.getAttribute("data-i18n")] : el._es;
+            if (v != null && el.innerHTML !== v) el.innerHTML = v;
+          });
+          phs.forEach(function (el) {
+            var v = lang === "en" ? EN[el.getAttribute("data-i18n-placeholder")] : el._es;
+            if (v != null) el.setAttribute("placeholder", v);
+          });
+          document.querySelectorAll("a[data-for]").forEach(function (a) {
+            if (a._es == null) a._es = a.textContent;
+            var en = NAV[a.getAttribute("data-for")];
+            a.textContent = lang === "en" && en ? en : a._es;
+          });
+          document.querySelectorAll(".x-lang button").forEach(function (b) {
+            var on = b.getAttribute("data-lang") === lang;
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+            b.disabled = on;
+          });
+        }
+
+        var start = "es";
+        try { if (new URLSearchParams(window.location.search).get("lang") === "en") start = "en"; } catch (e) {}
+        if (start === "en") apply("en");
+
+        // After hark.js has built the nav: add the switch and translate the links.
+        document.addEventListener("DOMContentLoaded", function () {
+          var header = document.querySelector("header.nav");
+          if (header) {
+            var box = document.createElement("div");
+            box.className = "x-lang";
+            box.setAttribute("role", "group");
+            box.setAttribute("aria-label", "Idioma / Language");
+            box.innerHTML = '<button type="button" data-lang="es" lang="es" aria-label="Español">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-label="English">EN</button>';
+            var tb = document.getElementById("theme-btn");
+            var anchor = tb ? tb.nextSibling : null;
+            if (tb) tb.remove();
+            header.insertBefore(box, anchor);
+            document.documentElement.setAttribute("data-theme", "light");
+            try { localStorage.removeItem("hark-theme"); } catch (e) {}
+            box.addEventListener("click", function (e) {
+              var b = e.target.closest("button[data-lang]");
+              if (!b || b.getAttribute("data-lang") === lang) return;
+              apply(b.getAttribute("data-lang"));
+              if (window.xResplit) window.xResplit();
+              document.dispatchEvent(new CustomEvent("x-lang"));
+            });
+          }
+          apply(lang);
+          if (window.xResplit) window.xResplit();
+          document.dispatchEvent(new CustomEvent("x-lang"));
+        });
+      })();
+    </script>
+    <script>
+      (function () {
+        var vids = document.querySelectorAll(".x-ugc video");
+        if (!("IntersectionObserver" in window)) return;
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var touched = new WeakSet();
+        vids.forEach(function (v) {
+          v.addEventListener("pause", function () { if (v.dataset.auto) { delete v.dataset.auto; } else { touched.add(v); } });
+        });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            var v = e.target;
+            if (e.isIntersecting && e.intersectionRatio >= 0.6) {
+              if (touched.has(v)) return;
+              v.muted = true;
+              var p = v.play();
+              if (p && p.catch) p.catch(function () {});
+            } else if (!v.paused) {
+              v.dataset.auto = "1";
+              v.pause();
+            }
+          });
+        }, { threshold: [0, 0.6] });
+        vids.forEach(function (v) { io.observe(v); });
+      })();
+    </script>
+    <script>
+      /* Video slider: arrows scroll one card; labels follow the ES / EN switch. */
+      (function () {
+        var track = document.getElementById("ugc-track");
+        if (!track) return;
+        var btns = document.querySelectorAll(".x-slider__btn");
+        var L = {
+          es: { prev: "Video anterior", next: "Video siguiente", region: "Videos, deslizá para ver más" },
+          en: { prev: "Previous video", next: "Next video", region: "Videos, swipe to see more" }
+        };
+        function label() {
+          var t = L[document.documentElement.lang === "en" ? "en" : "es"];
+          btns.forEach(function (b) { b.setAttribute("aria-label", b.getAttribute("data-dir") === "1" ? t.next : t.prev); });
+          track.setAttribute("aria-label", t.region);
+        }
+        function step() {
+          var item = track.querySelector(".x-ugc__item");
+          var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+          return item ? item.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+        }
+        function update() {
+          var max = track.scrollWidth - track.clientWidth - 2;
+          btns.forEach(function (b) {
+            b.disabled = b.getAttribute("data-dir") === "1" ? track.scrollLeft >= max : track.scrollLeft <= 2;
+          });
+        }
+        btns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            track.scrollBy({ left: step() * Number(b.getAttribute("data-dir")), behavior: "smooth" });
+          });
+        });
+        track.addEventListener("keydown", function (e) {
+          if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+            e.preventDefault();
+            track.scrollBy({ left: step() * (e.key === "ArrowRight" ? 1 : -1), behavior: "smooth" });
+          }
+        });
+        track.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        window.addEventListener("load", update);
+        document.addEventListener("x-lang", label);
+        label();
+        update();
+      })();
+    </script>
+    <script>
+      (function () {
+        var form = document.getElementById("brief");
+        if (!form) return;
+        var status = document.getElementById("brief-status");
+        var send = document.getElementById("brief-send");
+        var fallback = document.getElementById("brief-fallback");
+        var mail = document.getElementById("brief-mail");
+        var wa = document.getElementById("brief-wa");
+        var sending = false;
+
+        function val(name) {
+          var el = form.elements[name];
+          return el ? String(el.value || "").trim() : "";
+        }
+
+        function lines() {
+          var out = [];
+          var add = function (q, a) { if (a) out.push(q + ": " + a.replace(/\s*\n\s*/g, " / ")); };
+          ["nombre", "marca", "contacto", "web"].forEach(function (n) { add(form.elements[n].dataset.q, val(n)); });
+          var needs = Array.prototype.slice.call(form.querySelectorAll('input[name="necesita"]:checked')).map(function (c) { return c.value; });
+          add("Qué necesita", needs.join(", "));
+          ["objetivo", "diferencia", "publico", "referentes", "fecha", "presupuesto", "extra"].forEach(function (n) { add(form.elements[n].dataset.q, val(n)); });
+          return out;
+        }
+
+        function payload() {
+          var needs = Array.prototype.slice.call(form.querySelectorAll('input[name="necesita"]:checked')).map(function (c) { return c.value; });
+          var contacto = val("contacto");
+          var data = {
+            access_key: "71a30728-f20b-413f-a6a6-499ae2f2659d",
+            subject: "Nuevo brief – " + (val("marca") || val("nombre")),
+            from_name: "Portfolio Agustina Munich",
+            botcheck: ""
+          };
+          if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contacto)) data.replyto = contacto;
+          ["nombre", "marca", "contacto", "web"].forEach(function (n) { data[form.elements[n].dataset.q] = val(n) || "—"; });
+          data["Qué necesita"] = needs.join(", ") || "—";
+          ["objetivo", "diferencia", "publico", "referentes", "fecha", "presupuesto", "extra"].forEach(function (n) { data[form.elements[n].dataset.q] = val(n) || "—"; });
+          return data;
+        }
+
+        function showFallback() {
+          var text = "Hola Agustina, te paso el brief de mi proyecto:\n\n" + lines().join("\n");
+          var subject = "Brief – " + val("marca");
+          mail.href = "mailto:agusmunich@hotmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text.replace(/\n/g, "\r\n"));
+          wa.href = "https://wa.me/5491163786441?text=" + encodeURIComponent(text);
+          fallback.hidden = false;
+          status.innerHTML = xT("fail");
+        }
+
+        function update() {
+          if (sending || form.classList.contains("is-sent")) return;
+          fallback.hidden = true;
+          status.textContent = form.checkValidity() ? xT("ready") : xT("required");
+        }
+
+        // Re-render the on-screen status in the new language.
+        document.addEventListener("x-lang", function () {
+          if (sending) { send.textContent = xT("sendingBtn"); status.textContent = xT("sending"); }
+          else if (form.classList.contains("is-sent")) status.innerHTML = xT("sent");
+          else if (!fallback.hidden) status.innerHTML = xT("fail");
+          else if (form.classList.contains("is-checked")) update();
+          else status.textContent = xT("required");
+        });
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (sending) return;
+          if (form.elements.botcheck && form.elements.botcheck.checked) return;
+          form.classList.add("is-checked");
+          if (!form.checkValidity()) {
+            update();
+            var first = form.querySelector(":invalid");
+            if (first) first.focus();
+            return;
+          }
+          sending = true;
+          send.disabled = true;
+          send.textContent = xT("sendingBtn");
+          fallback.hidden = true;
+          status.textContent = xT("sending");
+          fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            credentials: "omit",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(payload())
+          })
+            .then(function (r) {
+              return r.json().catch(function () { return {}; }).then(function (j) {
+                if (!j || j.success !== true) throw new Error("send failed");
+              });
+            })
+            .then(function () {
+              form.classList.add("is-sent");
+              send.hidden = true;
+              status.innerHTML = xT("sent");
+            })
+            .catch(function () {
+              send.disabled = false;
+              send.textContent = xT("send");
+              showFallback();
+            })
+            .then(function () { sending = false; });
+        });
+        form.addEventListener("input", update);
+        form.addEventListener("change", update);
+      })();
+    </script>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var bar = document.querySelector(".x-progress");
+        var statements = [];
+
+        // Split each statement into words, grouped by rendered line.
+        function splitWords(el) {
+          Array.prototype.slice.call(el.childNodes).forEach(function (node) {
+            if (node.nodeType === 3) {
+              var frag = document.createDocumentFragment();
+              node.textContent.split(/(\s+)/).forEach(function (part) {
+                if (!part) return;
+                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+                var s = document.createElement("span");
+                s.className = "x-w";
+                s.textContent = part;
+                frag.appendChild(s);
+              });
+              node.parentNode.replaceChild(frag, node);
+            } else if (node.nodeType === 1) {
+              splitWords(node);
+            }
+          });
+        }
+        function measure(st) {
+          var tops = [], line = -1, last = null;
+          st.words.forEach(function (w) {
+            var t = Math.round(w.getBoundingClientRect().top);
+            if (last === null || Math.abs(t - last) > 4) { line++; last = t; }
+            w.dataset.line = line;
+          });
+          st.lines = line + 1;
+        }
+        if (!reduce) {
+          document.querySelectorAll("[data-x-lines]").forEach(function (el) {
+            splitWords(el);
+            var st = { el: el, words: Array.prototype.slice.call(el.querySelectorAll(".x-w")), lines: 1 };
+            measure(st);
+            statements.push(st);
+          });
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { statements.forEach(measure); tick(); });
+        }
+
+        function tick() {
+          var vh = window.innerHeight || 1;
+          var max = document.documentElement.scrollHeight - vh;
+          if (bar) bar.style.setProperty("--p", max > 0 ? Math.min(1, window.scrollY / max) : 0);
+          if (reduce) return;
+          statements.forEach(function (st) {
+            var r = st.el.getBoundingClientRect();
+            var p = (vh * 0.85 - r.top) / (vh * 0.3 + r.height);
+            var lit = p * st.lines;
+            st.words.forEach(function (w) { w.classList.toggle("is-lit", lit > Number(w.dataset.line) + 0.15); });
+          });
+        }
+        var queued = false;
+        function onScroll() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; tick(); }); } }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", function () { statements.forEach(measure); onScroll(); });
+        // Re-split a statement after the language switch replaces its text.
+        window.xResplit = function () {
+          statements.forEach(function (st) {
+            splitWords(st.el);
+            st.words = Array.prototype.slice.call(st.el.querySelectorAll(".x-w"));
+            measure(st);
+          });
+          tick();
+        };
+        tick();
+
+        // Staggered reveals.
+        if (!reduce && "IntersectionObserver" in window) {
+          var targets = document.querySelectorAll(
+            ".main > .section > .head, .photo-card, .x-client, .timeline > li, .x-award, .x-skills > div, .cards > div, .x-brief > fieldset, .x-brief__send, .x-bigcta, #contacto > .x-ctas, #contacto > .links"
+          );
+          var io = new IntersectionObserver(function (entries) {
+            var shown = entries.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
+            shown.forEach(function (el, i) {
+              el.style.setProperty("--d", Math.min(i, 6) * 90 + "ms");
+              el.classList.add("is-in");
+              io.unobserve(el);
+            });
+          }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+          targets.forEach(function (el) {
+            el.classList.add("x-rv");
+            io.observe(el);
+          });
+          // Clear the delay once shown so hover states respond at once.
+          document.addEventListener("transitionend", function (e) {
+            if (e.target.classList && e.target.classList.contains("is-in")) e.target.style.removeProperty("--d");
+          });
+        }
+
+        // Desktop cursor dot.
+        var dot = document.querySelector(".x-cursor");
+        if (dot && !reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          var mx = -100, my = -100, cx = -100, cy = -100, running = false;
+          function loop() {
+            cx += (mx - cx) * 0.22; cy += (my - cy) * 0.22;
+            dot.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+            if (Math.abs(mx - cx) > 0.2 || Math.abs(my - cy) > 0.2) requestAnimationFrame(loop); else running = false;
+          }
+          document.addEventListener("pointermove", function (e) {
+            if (e.pointerType && e.pointerType !== "mouse") return;
+            mx = e.clientX; my = e.clientY;
+            dot.classList.add("is-on");
+            dot.classList.toggle("is-link", !!(e.target.closest && e.target.closest("a, button, label, select, video, .photo-card")));
+            if (!running) { running = true; requestAnimationFrame(loop); }
+          }, { passive: true });
+          document.addEventListener("pointerleave", function () { dot.classList.remove("is-on"); });
+          document.documentElement.addEventListener("mouseleave", function () { dot.classList.remove("is-on"); });
+        }
+
+        root.classList.add("x-motion");
+      })();
+    </script>
+  </body>
+</html>
