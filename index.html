@@ -281,7 +281,6 @@
               </div>
               <div class="x-ctas">
                 <a class="x-cta" href="#trabajemos" data-i18n="cta-talk">Hablemos</a>
-                <a class="x-cta x-cta--ghost" href="https://wa.me/5491163786441" target="_blank" rel="noopener">WhatsApp</a>
               </div>
             </div>
           </div>
@@ -669,9 +668,9 @@
                   <span class="x-field__err" data-i18n="e-marca">Completá el nombre de la marca.</span>
                 </div>
                 <div class="x-field">
-                  <label for="b-contacto" data-i18n="l-contacto">Email o WhatsApp de contacto<span class="x-field__req">*</span></label>
-                  <input type="text" id="b-contacto" name="contacto" data-q="Contacto" autocomplete="email" placeholder="tu@mail.com o +54 9 11…" data-i18n-placeholder="ph-contacto" required />
-                  <span class="x-field__err" data-i18n="e-contacto">Dejame un mail o WhatsApp.</span>
+                  <label for="b-contacto" data-i18n="l-contacto">Email de contacto<span class="x-field__req">*</span></label>
+                  <input type="text" id="b-contacto" name="contacto" data-q="Contacto" autocomplete="email" placeholder="tu@mail.com" data-i18n-placeholder="ph-contacto" required />
+                  <span class="x-field__err" data-i18n="e-contacto">Dejame tu mail.</span>
                 </div>
                 <div class="x-field">
                   <label for="b-web" data-i18n="l-web">Web o Instagram <span class="x-field__hint">(opcional)</span></label>
@@ -747,7 +746,6 @@
               </div>
               <div class="x-ctas" id="brief-fallback" hidden>
                 <a class="x-cta" id="brief-mail" href="mailto:agusmunich@hotmail.com">Email</a>
-                <a class="x-cta x-cta--ghost" id="brief-wa" href="https://wa.me/5491163786441" target="_blank" rel="noopener">WhatsApp</a>
               </div>
             </div>
           </form>
@@ -762,7 +760,6 @@
           <a class="x-bigcta" href="mailto:agusmunich@hotmail.com"><span data-i18n="cta-talk">Hablemos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <div class="x-ctas">
             <a class="x-cta" href="mailto:agusmunich@hotmail.com">Email</a>
-            <a class="x-cta x-cta--ghost" href="https://wa.me/5491163786441" target="_blank" rel="noopener">WhatsApp</a>
           </div>
           <div class="links">
             <a class="btn" href="https://www.behance.net/agustinamunich" target="_blank" rel="noopener">Behance</a>
@@ -845,9 +842,9 @@
           "e-nombre": "Please enter your name.",
           "l-marca": "Brand or company name" + req,
           "e-marca": "Please enter the brand name.",
-          "l-contacto": "Contact email or WhatsApp" + req,
-          "ph-contacto": "you@email.com or +54 9 11…",
-          "e-contacto": "Leave me an email or WhatsApp number.",
+          "l-contacto": "Contact email" + req,
+          "ph-contacto": "you@email.com",
+          "e-contacto": "Leave me your email.",
           "l-web": "Website or Instagram" + opt,
           "ph-web": "@yourbrand",
           "q-need": 'What do you need? <span class="x-field__hint">(choose as many as you like)</span>',
@@ -884,7 +881,7 @@
             sendingBtn: "Enviando…",
             send: "Enviar brief",
             sent: "<strong>¡Gracias! Recibí tu brief y te respondo en menos de 24 h.</strong>",
-            fail: "<strong>No se pudo enviar.</strong> Escribime por mail o WhatsApp:"
+            fail: "<strong>No se pudo enviar.</strong> Escribime por mail:"
           },
           en: {
             required: "Fill in the required fields to send your brief.",
@@ -893,7 +890,7 @@
             sendingBtn: "Sending…",
             send: "Send brief",
             sent: "<strong>Thanks! I got your brief and will reply within 24 hours.</strong>",
-            fail: "<strong>It couldn’t be sent.</strong> Write to me by email or WhatsApp:"
+            fail: "<strong>It couldn’t be sent.</strong> Write to me by email:"
           }
         };
         var NAV = { "sobre-mi": "About", proyectos: "Projects", experiencia: "Experience", logros: "Achievements", especialidades: "Specialties", formacion: "Education", contacto: "Contact" };
@@ -1041,7 +1038,6 @@
         var send = document.getElementById("brief-send");
         var fallback = document.getElementById("brief-fallback");
         var mail = document.getElementById("brief-mail");
-        var wa = document.getElementById("brief-wa");
         var sending = false;
 
         function val(name) {
@@ -1079,7 +1075,6 @@
           var text = "Hola Agustina, te paso el brief de mi proyecto:\n\n" + lines().join("\n");
           var subject = "Brief – " + val("marca");
           mail.href = "mailto:agusmunich@hotmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text.replace(/\n/g, "\r\n"));
-          wa.href = "https://wa.me/5491163786441?text=" + encodeURIComponent(text);
           fallback.hidden = false;
           status.innerHTML = xT("fail");
         }
